@@ -34,12 +34,11 @@ class Pelicula extends Contenido {
     duracionFormateada(){
         const horas = Math.floor(this.duracion / 60);
         const mins = this.duracion % 60;
-
         return ` ${horas}h y ${mins}min`
     }
     
     ficha(){
-        return `Titulo: ${this.titulo} Genero: ${this.genero} anio ${this.anio} duración de pelicula: ${this.duracionFormateada()} `
+        return `Titulo: ${this.titulo}, Genero: ${this.genero}, año: ${this.anio}, estado: ${this.estado()}, duración de pelicula: ${this.duracionFormateada()} `
     }
 }
 
@@ -60,18 +59,37 @@ class Serie extends Contenido{
     }
 
      ficha(){
-        return `Titulo: ${this.titulo} Genero: ${this.genero} Año: ${this.anio} numero de temporadas ${this.temporadas} total episodios ${this.totalEpisodios()} `
+        return `Titulo: ${this.titulo}, Genero: ${this.genero}, Año: ${this.anio}, estado: ${this.estado()}, numero de temporadas ${this.temporadas}, total episodios ${this.totalEpisodios()} `
     }
 }
 
 let pelicula1 = new Pelicula("Orgullo y prejuicio", "Romantico", 1996, 94)
 let pelicula2 = new Pelicula("IT", "Terror", 2006, 60)
+let pelicula3 = new Pelicula("enredados", "infantil", 2003, 90)
 
 let serie1 = new Serie("Stranger Things", "terror", 1996, 6)
 let serie2 = new Serie("Malcom", "Comedia", 2006, 10)
+let serie3 = new Serie("Breaking Bad", "accion", 2000, 20)
 
 console.log(serie1.registrarEpisodiosPorTemporada(6))
 
 console.log(pelicula1.ficha())
 console.log(serie1.ficha())
+console.log(serie1.retirar())
+console.log(serie1.ficha())
+let catalogo= [pelicula1,pelicula2, pelicula3, serie1, serie2, serie3]
+console.log(serie1.retirar())
+console.log(pelicula1.retirar())
+let contadorActivo = 0
+for (let i = 0; i < catalogo.length; i++) {
+    const element = catalogo[i];
+    console.log(element)
+    if (element.disponible) {
+        contadorActivo = contadorActivo + 1
+    }
+
+}
+console.log("Cantidad de contenido disponible: " + contadorActivo)
+
+
 
